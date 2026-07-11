@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HackArena Scheduler</title>
+    <style>
+      body { font-family: Arial, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+      .container { max-width: 1100px; margin: 0 auto; padding: 24px; }
+      .card { background: #111827; border: 1px solid #334155; border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+      button { background: #2563eb; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; }
+      table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+      th, td { border: 1px solid #334155; padding: 8px; text-align: left; }
+      .pill { display: inline-block; padding: 4px 8px; border-radius: 999px; background: #1d4ed8; font-size: 12px; }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="card">
+        <h1>HackArena Timetable Generator</h1>
+        <p>Generate a conflict-aware timetable with the built-in scheduling engine.</p>
+        <button id="generateBtn">Generate Timetable</button>
+      </div>
+
+      <div class="card">
+        <h2>Schedule Summary</h2>
+        <pre id="summary">Loading...</pre>
+      </div>
+
+      <div class="card">
+        <h2>Timetable Rows</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Course</th>
+              <th>Teacher</th>
+              <th>Room</th>
+              <th>Day</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody id="timetableBody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <script>
+      const generateBtn = document.getElementById('generateBtn');
+      const summary = document.getElementById('summary');
+      const tbody = document.getElementById('timetableBody');
+
+      generateBtn.addEventListener('click', async () => {
+        summary.textContent = 'Generating...';
+        tbody.innerHTML = '';
+        try {
+          const response = await fetch('http://127.0.0.1:8000/api/schedule/generate', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: '{}' 
+          });
+          const data = await response.json();
+          summary.textContent = JSON.stringify(data.summary, null, 2);
+          data.timetable.forEach(item => {
+            const row = document.createElement('tr');
+            row.innerHTML = `<td>${item.course}</td><td>${item.teacher}</td><td>${item.room}</td><td>${item.day}</td><td>${item.time}</td>`;
+            tbody.appendChild(row);
+          });
+        } catch (error) {
+          summary.textContent = 'Unable to reach the backend: ' + error.message;
+        }
+      });
+    </script>
+  </body>
+</html>

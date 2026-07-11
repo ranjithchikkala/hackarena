@@ -1,0 +1,9 @@
+{
+  "name": "hackarena",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "python -m http.server 3000 --directory frontend",
+    "backend": "uvicorn app.main:app --host 0.0.0.0 --port 8000"
+  }
+}
