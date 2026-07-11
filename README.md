@@ -55,16 +55,6 @@ HackArena is an AI-powered timetable generation and optimization platform design
 | Code Quality | 10% | More than 80% test coverage, documentation, security |
 | Innovation | 5% | AI predictions, NLP, mobile app extras |
 
-## Development Timeline (8 Weeks)
-
-- Weeks 1-2: Foundation
-  - Database, API, authentication, CRUD operations
-- Weeks 3-4: Core AI
-  - CSP, GA, SA, basic timetable generation
-- Weeks 5-6: Dynamic features
-  - Workload adjustment, temporary timetables, conflict resolution
-- Weeks 7-8: Testing and deployment
-  - Validation, reports, demo preparation
 
 ## Key Performance Targets
 
